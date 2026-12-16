@@ -60,7 +60,7 @@ assets/
 - **Header / footer:** once in `assets/js/main.js` (`headerHTML` / `footerHTML`).
 - **After deploying changes,** bump `VERSION` in `sw.js` so returning visitors get the new files.
 - **Forms** have no backend. They open WhatsApp or the email app with the enquiry pre-filled. To store submissions, point them at Formspree or your own API.
-- `sitemap.xml`, `robots.txt` and the structured data assume the domain `www.bgsindustrialsolution.com`. Change these if the site goes live elsewhere.
+- `sitemap.xml`, `robots.txt` and the structured data assume the domain `www.bgsindustrialsolutions.com`. Change these if the site goes live elsewhere.
 
 ## Run locally
 
