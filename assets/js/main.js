@@ -98,7 +98,6 @@
     ["about", "about/", "About"],
     ["partner", "partner/", "Partner With Us"],
     ["contact", "contact/", "Contact"],
-    ["sandy", "./", "Sandy"], // TEMPORARY: test item for checking auto-deploy. Remove after testing.
   ];
 
   const headerHTML = `

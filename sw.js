@@ -2,7 +2,7 @@
    Pages, CSS and JS: network first (always the latest code), fall back to cache offline.
    Images and fonts: cache first, refreshed in the background.
    Bump VERSION whenever you deploy changes to CSS/JS/images. */
-const VERSION = "bgs-v14";
+const VERSION = "bgs-v15";
 const CORE = [
   "./",
   "products/",
