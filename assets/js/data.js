@@ -11,7 +11,7 @@ BGS.contact = {
   phoneHref: "tel:+918054004498",
   whatsapp: "918054004498",
   email: "info@bgsindustrialsolutions.com",
-  web: "www.bgsindustrialsolution.com",
+  web: "bgsindustrialsolutions.com",
 };
 
 BGS.categories = [
