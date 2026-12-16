@@ -325,23 +325,23 @@ BGS.calculator = {
 BGS.faq = [
   {
     q: "Which tile adhesive should I use for a swimming pool?",
-    a: 'Use <a href="products.html#sapphire">StickoStrong Sapphire</a> or <a href="products.html#topaz">StickoStrong Topaz</a>. Both are suitable for swimming pools. Sapphire is a premium white, water- and frost-resistant adhesive, ideal for glass and ceramic mosaic.',
+    a: 'Use <a href="products/#sapphire">StickoStrong Sapphire</a> or <a href="products/#topaz">StickoStrong Topaz</a>. Both are suitable for swimming pools. Sapphire is a premium white, water- and frost-resistant adhesive, ideal for glass and ceramic mosaic.',
   },
   {
     q: "Can I fix new tiles directly over existing tiles?",
-    a: 'Yes. <a href="products.html#ruby">StickoStrong Ruby</a>, <a href="products.html#sapphire">StickoStrong Sapphire</a> and <a href="products.html#topaz">StickoStrong Topaz</a> are all suitable for fixing tile-on-tile. Sapphire is also suitable for tile-on-stone.',
+    a: 'Yes. <a href="products/#ruby">StickoStrong Ruby</a>, <a href="products/#sapphire">StickoStrong Sapphire</a> and <a href="products/#topaz">StickoStrong Topaz</a> are all suitable for fixing tile-on-tile. Sapphire is also suitable for tile-on-stone.',
   },
   {
     q: "Which adhesive is best for marble, granite or glass mosaic?",
-    a: 'Use <a href="products.html#sapphire">StickoStrong Sapphire</a> or <a href="products.html#topaz">StickoStrong Topaz</a>. Sapphire is formulated for mosaic, glass mosaic, metal or glass tiles, marble, granite, quartz stone, terrazzo and other natural stone, in interior and exterior locations.',
+    a: 'Use <a href="products/#sapphire">StickoStrong Sapphire</a> or <a href="products/#topaz">StickoStrong Topaz</a>. Sapphire is formulated for mosaic, glass mosaic, metal or glass tiles, marble, granite, quartz stone, terrazzo and other natural stone, in interior and exterior locations.',
   },
   {
     q: "Which adhesive should I use for ceramic tiles at home?",
-    a: 'Use <a href="products.html#amber">StickoStrong Amber</a>. It is a high-bond C1T (Type 1) tile adhesive from our Domestic Range, made for pasting ceramic tiles on floors and walls. It is easy to use, long lasting and high strength.',
+    a: 'Use <a href="products/#amber">StickoStrong Amber</a>. It is a high-bond C1T (Type 1) tile adhesive from our Domestic Range, made for pasting ceramic tiles on floors and walls. It is easy to use, long lasting and high strength.',
   },
   {
     q: "Which adhesive should I use for vitrified tiles on a new floor or a parking area?",
-    a: 'Use <a href="products.html#pearl">StickoStrong Pearl</a>. It is a grey, high polymer modified, cement based adhesive for fixing tiles, natural stone and vitrified tiles on new flooring, in dry and wet areas, and in parking areas.',
+    a: 'Use <a href="products/#pearl">StickoStrong Pearl</a>. It is a grey, high polymer modified, cement based adhesive for fixing tiles, natural stone and vitrified tiles on new flooring, in dry and wet areas, and in parking areas.',
   },
   {
     q: "When should I use an epoxy grout instead of Tile Grout?",
@@ -361,6 +361,6 @@ BGS.faq = [
   },
   {
     q: "How do I become a dealer or distributor?",
-    a: 'We partner with dealers, distributors, contractors, applicators, builders and architects. Apply on our <a href="partner.html">Partner With Us</a> page or call +91-8054004498.',
+    a: 'We partner with dealers, distributors, contractors, applicators, builders and architects. Apply on our <a href="partner/">Partner With Us</a> page or call +91-8054004498.',
   },
 ];

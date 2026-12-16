@@ -2,14 +2,13 @@
    Pages: network first (fresh content), fall back to cache.
    Assets: cache first, refreshed in the background.
    Bump VERSION whenever you deploy changes to CSS/JS/images. */
-const VERSION = "bgs-v11";
+const VERSION = "bgs-v12";
 const CORE = [
   "./",
-  "index.html",
-  "products.html",
-  "about.html",
-  "partner.html",
-  "contact.html",
+  "products/",
+  "about/",
+  "partner/",
+  "contact/",
   "404.html",
   "assets/css/style.css",
   "assets/js/data.js",
@@ -55,7 +54,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
+        .catch(() => caches.match(req).then((r) => r || caches.match("./")))
     );
     return;
   }

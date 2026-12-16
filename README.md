@@ -7,10 +7,10 @@ A modern, animated, responsive website for **BGS Industrial Solution Pvt. Ltd.**
 | Page | What's on it |
 | --- | --- |
 | `index.html` | Animated hero, industries marquee, the three product families, **Smart tools** (product finder + bag calculator), best sellers, about, scroll-linked process timeline, industries, FAQ, partner CTA |
-| `products.html` | Full catalogue: category tabs, live search, product detail dialog (prev/next, share, compare, enquire), deep links such as `products.html#ruby` |
-| `about.html` | Company story, stats, leadership messages, How We Work |
-| `partner.html` | Dealer / distributor programme, partner benefits, application form |
-| `contact.html` | Phone, WhatsApp, email (copy button), both offices, quote form with your enquiry list, map |
+| `products/` | Full catalogue: category tabs, live search, product detail dialog (prev/next, share, compare, enquire), deep links such as `products/#ruby` |
+| `about/` | Company story, stats, leadership messages, How We Work |
+| `partner/` | Dealer / distributor programme, partner benefits, application form |
+| `contact/` | Phone, WhatsApp, email (copy button), both offices, quote form with your enquiry list, map |
 | `404.html` | Friendly not-found page |
 
 ## Features
@@ -40,7 +40,9 @@ A modern, animated, responsive website for **BGS Industrial Solution Pvt. Ltd.**
 Plain HTML, CSS and JavaScript, with no build step and no dependencies (Google Fonts: Sora + Inter).
 
 ```
-index.html  products.html  about.html  partner.html  contact.html  404.html
+index.html  404.html
+products/  about/  partner/  contact/   each page is index.html in its folder (clean URLs)
+products.html  about.html  …            redirects from the old .html addresses
 manifest.webmanifest  sw.js  sitemap.xml  robots.txt
 assets/
   css/style.css      design tokens (light + dark), components, motion
@@ -51,6 +53,8 @@ assets/
 
 ## Editing
 
+- **Clean URLs:** each page is `<name>/index.html` with `<base href="../">`, so write links and asset paths from the site root (`products/#ruby`, `assets/img/…`). Use `./` for the home page.
+
 - **Products, contact details, FAQ:** `assets/js/data.js`. Every page updates automatically.
 - **Calculator consumption rates:** `BGS.calculator` in `data.js`. ⚠️ These are typical industry figures (3.5–7 kg/m² by trowel size), **not** from the catalog. Replace them with tested Stickova values when you have them.
 - **Header / footer:** once in `assets/js/main.js` (`headerHTML` / `footerHTML`).
@@ -60,7 +64,7 @@ assets/
 
 ## Run locally
 
-Open `index.html` directly, or serve the folder (needed for the PWA/offline features):
+Serve the folder with any web server (pages use folder URLs such as `/about/`, which don't work when opening files directly):
 
 ```bash
 python -m http.server 8000   # then visit http://localhost:8000

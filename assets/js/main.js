@@ -29,7 +29,21 @@
   };
   let io; // IntersectionObserver for .reveal (see section 14)
   const waLink = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
-  const absUrl = (path) => new URL(path, location.href).href;
+  // Pages live in folders (about/, products/…) with <base href="../">, so site paths resolve from the site root.
+  const absUrl = (path) => new URL(path, document.baseURI).href;
+  // With <base>, a bare "#id" link would point at the home page: keep in-page links on this page.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    history.pushState(null, "", location.pathname + location.search + "#" + id);
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (!el.matches("a, button, input, select, textarea, [tabindex]")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  });
 
   const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const I = {
@@ -74,11 +88,11 @@
      ====================================================== */
   const page = document.body.dataset.page || "";
   const navItems = [
-    ["home", "index.html", "Home"],
-    ["products", "products.html", "Products"],
-    ["about", "about.html", "About"],
-    ["partner", "partner.html", "Partner With Us"],
-    ["contact", "contact.html", "Contact"],
+    ["home", "./", "Home"],
+    ["products", "products/", "Products"],
+    ["about", "about/", "About"],
+    ["partner", "partner/", "Partner With Us"],
+    ["contact", "contact/", "Contact"],
   ];
 
   const headerHTML = `
@@ -95,20 +109,20 @@
     </div>
     <header class="site-header" id="siteHeader">
       <div class="container">
-        <a class="brand" href="index.html" aria-label="BGS Industrial Solution — home">
+        <a class="brand" href="./" aria-label="BGS Industrial Solution — home">
           <img src="assets/img/bgs-logo.png" alt="" width="46" height="46" />
         </a>
         <nav class="nav" id="siteNav" aria-label="Main">
           <span class="nav__pill" aria-hidden="true"></span>
           ${navItems.map(([id, href, label]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-          <a class="btn btn--blue nav__cta" href="contact.html#enquiry">Get a Quote</a>
+          <a class="btn btn--blue nav__cta" href="contact/#enquiry">Get a Quote</a>
           <button class="nav__theme" type="button" data-theme-toggle><span class="moon">${I.moon}</span><span class="sun">${I.sun}</span><span>Switch theme</span></button>
         </nav>
         <div class="header-cta">
           <button class="header-search" type="button" data-palette aria-label="Search products and pages (Ctrl+K)">${I.search}<span class="label">Search</span><span class="kbd">Ctrl K</span></button>
           <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon">${I.moon}</span><span class="sun">${I.sun}</span></button>
           <button class="icon-btn" type="button" data-drawer aria-label="Open enquiry list">${I.bag}<span class="badge" data-enquiry-count>0</span></button>
-          <a class="btn btn--blue btn--sm" href="contact.html#enquiry" data-magnetic>Get a Quote ${I.arrow}</a>
+          <a class="btn btn--blue btn--sm" href="contact/#enquiry" data-magnetic>Get a Quote ${I.arrow}</a>
           <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
         </div>
       </div>
@@ -129,28 +143,28 @@
         </div>
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="index.html"><img src="assets/img/bgs-logo.png" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">BGS Industrial Solution</span><span class="brand__sub">Stickova Adhesives</span></span></a>
+            <a class="brand" href="./"><img src="assets/img/bgs-logo.png" alt="" width="46" height="46" /><span class="brand__text"><span class="brand__name">BGS Industrial Solution</span><span class="brand__sub">Stickova Adhesives</span></span></a>
             <p>A sister concern of Bharat DyeChem Pvt Ltd — 70 years of industry leadership — delivering high-performance adhesive solutions with consistent quality and competitive pricing.</p>
           </div>
           <div>
             <h4>Products</h4>
             <ul>
-              <li><a href="products.html#tile">Tile Adhesives &amp; Grout</a></li>
-              <li><a href="products.html#rubber">Synthetic Rubber Adhesives</a></li>
-              <li><a href="products.html#wood">White / Wood Adhesives</a></li>
-              <li><a href="index.html#tools">Product Finder</a></li>
-              <li><a href="index.html#calculator">Adhesive Calculator</a></li>
+              <li><a href="products/#tile">Tile Adhesives &amp; Grout</a></li>
+              <li><a href="products/#rubber">Synthetic Rubber Adhesives</a></li>
+              <li><a href="products/#wood">White / Wood Adhesives</a></li>
+              <li><a href="./#tools">Product Finder</a></li>
+              <li><a href="./#calculator">Adhesive Calculator</a></li>
             </ul>
           </div>
           <div>
             <h4>Company</h4>
             <ul>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="about.html#leadership">Leadership</a></li>
-              <li><a href="about.html#how-we-work">How We Work</a></li>
-              <li><a href="partner.html">Become a Partner</a></li>
-              <li><a href="index.html#faq">FAQs</a></li>
-              <li><a href="contact.html">Contact</a></li>
+              <li><a href="about/">About Us</a></li>
+              <li><a href="about/#leadership">Leadership</a></li>
+              <li><a href="about/#how-we-work">How We Work</a></li>
+              <li><a href="partner/">Become a Partner</a></li>
+              <li><a href="./#faq">FAQs</a></li>
+              <li><a href="contact/">Contact</a></li>
             </ul>
           </div>
           <div class="footer-addr">
@@ -375,7 +389,7 @@
     const foot = $("#drawerFoot");
     if (!body) return;
     if (!enquiry.length) {
-      body.innerHTML = `<div class="drawer__empty">${I.bag}<div><strong style="color:var(--text-strong)">Your list is empty</strong><br />Add products with the <b>Enquire</b> button to request one combined quote.</div><a class="btn btn--ghost btn--sm" href="products.html">Browse products</a></div>`;
+      body.innerHTML = `<div class="drawer__empty">${I.bag}<div><strong style="color:var(--text-strong)">Your list is empty</strong><br />Add products with the <b>Enquire</b> button to request one combined quote.</div><a class="btn btn--ghost btn--sm" href="products/">Browse products</a></div>`;
       foot.innerHTML = "";
       return;
     }
@@ -396,7 +410,7 @@
     }).join("");
     foot.innerHTML = `
       <a class="btn btn--blue btn--block" href="${waLink(`Hello BGS Industrial Solution, please share a quote for:\n\n${enquiryText()}`)}" target="_blank" rel="noopener">${I.whatsapp} Send list on WhatsApp</a>
-      <a class="btn btn--ghost btn--block" href="contact.html#enquiry">Continue to quote form ${I.arrow}</a>
+      <a class="btn btn--ghost btn--block" href="contact/#enquiry">Continue to quote form ${I.arrow}</a>
       <button class="link-arrow" type="button" data-clear-enquiry style="justify-self:center;color:var(--muted);font-size:14px">Clear list</button>`;
   }
   drawer.addEventListener("click", (e) => {
@@ -458,7 +472,7 @@
         </div>
         <div class="p-card__body">
           ${shortName(p) === p.name ? "" : `<span class="p-card__line">${esc(p.line)}</span>`}
-          <h3><a class="p-card__link" href="products.html#${p.id}" data-product="${p.id}">${esc(shortName(p))}</a></h3>
+          <h3><a class="p-card__link" href="products/#${p.id}" data-product="${p.id}">${esc(shortName(p))}</a></h3>
           <p class="p-card__desc">${esc(p.tagline)}</p>
           <div class="p-card__meta">${chips.join("")}</div>
         </div>
@@ -549,7 +563,7 @@
 
   async function shareProduct(id) {
     const p = byId(id);
-    const url = absUrl(`products.html#${id}`);
+    const url = absUrl(`products/#${id}`);
     if (navigator.share) {
       try { await navigator.share({ title: p.name, text: p.tagline, url }); } catch (e) { /* cancelled */ }
       return;
@@ -655,17 +669,17 @@
      9. Command palette (Ctrl/⌘ + K or "/")
      ====================================================== */
   const pages = [
-    { t: "Home", s: "Start page", href: "index.html", icon: I.home },
-    { t: "All products", s: "Browse the full Stickova range", href: "products.html", icon: I.grid },
-    { t: "Tile Adhesives & Grout", s: "StickoStrong range", href: "products.html#tile", icon: I.grid },
-    { t: "Synthetic Rubber Adhesives", s: "StickoBond SR / SP range", href: "products.html#rubber", icon: I.grid },
-    { t: "White / Wood Adhesives", s: "StickoBond Ezee, Super, Super Plus", href: "products.html#wood", icon: I.grid },
-    { t: "Product finder", s: "Find the right adhesive for your job", href: "index.html#tools", icon: I.target },
-    { t: "Adhesive calculator", s: "Estimate bags for your tiling area", href: "index.html#calculator", icon: I.calc },
-    { t: "About us", s: "Company, leadership, how we work", href: "about.html", icon: I.info },
-    { t: "Partner with us", s: "Dealers, distributors, contractors", href: "partner.html", icon: I.users },
-    { t: "Contact & quote", s: "Phone, WhatsApp, email, offices", href: "contact.html", icon: I.phone },
-    { t: "FAQs", s: "Common questions answered", href: "index.html#faq", icon: I.info },
+    { t: "Home", s: "Start page", href: "./", icon: I.home },
+    { t: "All products", s: "Browse the full Stickova range", href: "products/", icon: I.grid },
+    { t: "Tile Adhesives & Grout", s: "StickoStrong range", href: "products/#tile", icon: I.grid },
+    { t: "Synthetic Rubber Adhesives", s: "StickoBond SR / SP range", href: "products/#rubber", icon: I.grid },
+    { t: "White / Wood Adhesives", s: "StickoBond Ezee, Super, Super Plus", href: "products/#wood", icon: I.grid },
+    { t: "Product finder", s: "Find the right adhesive for your job", href: "./#tools", icon: I.target },
+    { t: "Adhesive calculator", s: "Estimate bags for your tiling area", href: "./#calculator", icon: I.calc },
+    { t: "About us", s: "Company, leadership, how we work", href: "about/", icon: I.info },
+    { t: "Partner with us", s: "Dealers, distributors, contractors", href: "partner/", icon: I.users },
+    { t: "Contact & quote", s: "Phone, WhatsApp, email, offices", href: "contact/", icon: I.phone },
+    { t: "FAQs", s: "Common questions answered", href: "./#faq", icon: I.info },
   ];
   const actions = [
     { t: "Toggle dark mode", s: "Switch light / dark theme", run: toggleTheme, icon: I.moon },
@@ -706,7 +720,7 @@
       const i = n++;
       const icon = x.thumb ? `<span class="pi ${mediaClass(x.thumb)}">${x.thumb.media.type === "img" ? `<img src="${x.thumb.media.src}" alt="" />` : `<img src="${x.thumb.media.src}" alt="" style="object-fit:contain" />`}</span>` : `<span class="pi">${x.icon}</span>`;
       return `<button type="button" class="palette__item${i === pActive ? " is-active" : ""}" role="option" aria-selected="${i === pActive}" data-pi="${i}">${icon}<span class="pt"><strong>${esc(x.t)}</strong><span>${esc(x.s)}</span></span><span class="go">${I.arrow}</span></button>`;
-    }).join("")).join("") : `<div class="palette__empty">No results for “${esc(q)}”.<br /><a class="text-blue" href="contact.html#enquiry">Ask our team instead →</a></div>`;
+    }).join("")).join("") : `<div class="palette__empty">No results for “${esc(q)}”.<br /><a class="text-blue" href="contact/#enquiry">Ask our team instead →</a></div>`;
   }
   function runPalette(i) {
     const x = pItems[i];
@@ -806,7 +820,7 @@
         .filter((x) => x.hits.length)
         .sort((a, b) => b.hits.length - a.hits.length || (b.p.featured ? 1 : 0) - (a.p.featured ? 1 : 0));
       if (!scored.length) {
-        resEl.innerHTML = `<div class="finder__empty">${I.search}<div><strong style="color:var(--text-strong)">No single product covers that combination</strong><br />Try fewer options, or <a class="text-blue" href="contact.html#enquiry">ask our technical team</a>.</div></div>`;
+        resEl.innerHTML = `<div class="finder__empty">${I.search}<div><strong style="color:var(--text-strong)">No single product covers that combination</strong><br />Try fewer options, or <a class="text-blue" href="contact/#enquiry">ask our technical team</a>.</div></div>`;
         return;
       }
       resEl.innerHTML = scored.slice(0, 4).map(({ p, hits }, i) => `
@@ -988,7 +1002,7 @@
             <div class="grid-products">${list.map(cardHTML).join("")}</div>
           </section>`;
       });
-      catalog.innerHTML = total ? html : `<div class="no-results"><h3>No products found</h3><p>Try a different search, or <a class="text-blue" href="contact.html#enquiry">ask our team</a> — we'll help you choose.</p></div>`;
+      catalog.innerHTML = total ? html : `<div class="no-results"><h3>No products found</h3><p>Try a different search, or <a class="text-blue" href="contact/#enquiry">ask our team</a> — we'll help you choose.</p></div>`;
       $$(".tab", tabsEl).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.cat === active)));
       initReveal(catalog);
     }
@@ -996,7 +1010,7 @@
       const t = e.target.closest(".tab");
       if (!t) return;
       active = t.dataset.cat;
-      history.replaceState(null, "", active === "all" ? location.pathname : "#" + active);
+      history.replaceState(null, "", location.pathname + (active === "all" ? "" : "#" + active));
       render();
     });
     let debounce;

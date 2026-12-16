@@ -2,7 +2,7 @@
   "name": "BGS Industrial Solution — Stickova Adhesives",
   "short_name": "Stickova",
   "description": "Stickova tile, rubber and wood adhesives by BGS Industrial Solution.",
-  "start_url": "index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0a0f1a",
@@ -13,7 +13,7 @@
     { "src": "assets/img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Products", "url": "products.html" },
-    { "name": "Get a quote", "url": "contact.html#enquiry" }
+    { "name": "Products", "url": "products/" },
+    { "name": "Get a quote", "url": "contact/#enquiry" }
   ]
 }
