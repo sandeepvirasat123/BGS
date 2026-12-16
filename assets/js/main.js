@@ -13,6 +13,11 @@
 (function () {
   "use strict";
 
+  // Clean URLs: show /about/ rather than /about/index.html (e.g. when Live Server opens /index.html).
+  if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+  }
+
   /* ======================================================
      1. Helpers & icons
      ====================================================== */
@@ -1276,5 +1281,12 @@
      ====================================================== */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // When a new version of the site is deployed, the new service worker takes over: reload once so
+    // visitors get the new files straight away instead of the copy saved by the old one.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
   }
 })();

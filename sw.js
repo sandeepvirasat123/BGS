@@ -1,8 +1,8 @@
 /* Service worker — offline support.
-   Pages: network first (fresh content), fall back to cache.
-   Assets: cache first, refreshed in the background.
+   Pages, CSS and JS: network first (always the latest code), fall back to cache offline.
+   Images and fonts: cache first, refreshed in the background.
    Bump VERSION whenever you deploy changes to CSS/JS/images. */
-const VERSION = "bgs-v12";
+const VERSION = "bgs-v13";
 const CORE = [
   "./",
   "products/",
@@ -50,11 +50,12 @@ self.addEventListener("fetch", (e) => {
   if (!sameOrigin && !isFont) return;
   if (url.pathname.endsWith(".pdf")) return; // large file: always from network
 
-  if (req.mode === "navigate") {
+  const fresh = req.mode === "navigate" || /\.(css|js|webmanifest)$/.test(url.pathname);
+  if (fresh) {
     e.respondWith(
       fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./")))
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("./") : undefined)))
     );
     return;
   }
